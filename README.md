@@ -1,75 +1,148 @@
-# React + TypeScript + Vite
+# Clinic Booking System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+نظام تجريبي لحجز ومتابعة مواعيد العيادات، مبني باستخدام React وTypeScript وTailwind CSS.
 
-Currently, two official plugins are available:
+يتيح النظام للمريض إرسال طلب حجز، ولموظف الاستقبال عرض الحجوزات وتحديث حالتها والتواصل مع المريض عبر واتساب.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## المميزات
 
-## React Compiler
+### واجهة المريض
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- إدخال اسم المريض ورقم الهاتف.
+- اختيار التخصص الطبي.
+- اختيار تاريخ ووقت الموعد.
+- التحقق من صحة البيانات قبل إرسال الطلب.
+- عرض رسالة نجاح بعد تسجيل الحجز.
+- تصميم عربي متجاوب مع الهاتف والكمبيوتر.
 
-## Expanding the ESLint configuration
+### لوحة الإدارة
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- عرض جميع طلبات الحجز.
+- عرض عدد الحجوزات المسجلة.
+- تغيير حالة الحجز إلى:
+  - جديد.
+  - مؤكد.
+  - مكتمل.
+  - ملغي.
+- فتح محادثة واتساب مع المريض برسالة جاهزة.
+- حذف الحجوزات التجريبية.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## التقنيات المستخدمة
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Local Storage
+- WhatsApp Click to Chat
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## تشغيل المشروع محليًا
 
+تأكد أولًا من تثبيت Node.js، ثم نفّذ الأوامر التالية:
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+بعد تشغيل المشروع، افتح الرابط الذي يظهر في Terminal، وغالبًا سيكون:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+http://localhost:5173
 ```
+
+## إنشاء نسخة للإنتاج
+
+لإنشاء نسخة جاهزة للنشر:
+
+```bash
+pnpm build
+```
+
+يمكن اختبار النسخة الناتجة محليًا باستخدام:
+
+```bash
+pnpm preview
+```
+
+## طريقة الاستخدام
+
+1. افتح واجهة الحجز.
+2. أدخل اسم المريض ورقم الهاتف.
+3. اختر التخصص والتاريخ والوقت.
+4. اضغط على زر **تأكيد طلب الحجز**.
+5. انتقل إلى **لوحة الإدارة**.
+6. راجع الحجز وغيّر حالته.
+7. اضغط على زر **واتساب** للتواصل مع المريض.
+
+## تخزين البيانات
+
+يستخدم الإصدار الحالي `localStorage` لتخزين الحجوزات داخل متصفح المستخدم.
+
+هذا يعني أن:
+
+- الحجوزات تظهر فقط على الجهاز والمتصفح اللذين أُنشئت عليهما.
+- حذف بيانات المتصفح يؤدي إلى حذف الحجوزات.
+- الحجوزات لا تنتقل بين أجهزة المرضى والعيادة.
+- هذا الإصدار مناسب للعرض التجريبي فقط، وليس للاستخدام الفعلي داخل عيادة.
+
+سيتم استبدال `localStorage` بقاعدة بيانات Supabase في الإصدار الفعلي.
+
+## حماية البيانات
+
+هذا المشروع لا يجمع تشخيصات أو تقارير أو معلومات طبية حساسة. البيانات المستخدمة تقتصر على معلومات الحجز الأساسية:
+
+- اسم المريض.
+- رقم الهاتف.
+- التخصص.
+- تاريخ الموعد.
+- وقت الموعد.
+- حالة الحجز.
+
+يجب إضافة تسجيل دخول وصلاحيات وصول قبل استخدام لوحة الإدارة مع عملاء حقيقيين.
+
+## النشر على Vercel
+
+1. ارفع المشروع إلى GitHub.
+2. سجّل الدخول إلى Vercel باستخدام GitHub.
+3. اختر **Add New Project**.
+4. اختر مستودع المشروع.
+5. تأكد أن إعدادات Vite اكتُشفت تلقائيًا.
+6. اضغط **Deploy**.
+
+لا يحتاج الإصدار الحالي إلى متغيرات بيئة.
+
+## التطويرات القادمة
+
+- ربط النظام بقاعدة بيانات Supabase.
+- إضافة تسجيل دخول آمن للوحة الإدارة.
+- فصل واجهة الحجز عن لوحة الإدارة.
+- إضافة البحث والتصفية داخل الحجوزات.
+- منع حجز الموعد نفسه أكثر من مرة.
+- إضافة قائمة بالأطباء ومواعيد كل طبيب.
+- إرسال تذكيرات بالمواعيد.
+- تخصيص اسم العيادة والألوان والتخصصات.
+- إضافة إحصائيات يومية وأسبوعية.
+- تصدير الحجوزات إلى CSV.
+
+## هيكل المشروع
+
+```text
+clinic-booking/
+├── public/
+├── src/
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## ملاحظة
+
+هذا المشروع نسخة تجريبية تهدف إلى عرض فكرة نظام حجز العيادات. قبل تشغيله تجاريًا، يجب ربطه بقاعدة بيانات حقيقية، وحماية لوحة الإدارة، وتطبيق قواعد مناسبة لحماية بيانات المستخدمين.
+
+## الترخيص
+
+هذا المشروع مخصص حاليًا للاستخدام الشخصي والتجريبي. جميع الحقوق محفوظة 
