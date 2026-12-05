@@ -400,7 +400,7 @@ export default function AppointmentsPage() {
           <>
             <div className="mt-6 hidden overflow-hidden rounded-3xl bg-white shadow-sm lg:block">
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1100px] text-right">
+                <table className="w-full min-w-275 text-right">
                   <thead className="bg-slate-50 text-sm text-slate-600">
                     <tr>
                       <th className="px-5 py-4">المريض</th>
